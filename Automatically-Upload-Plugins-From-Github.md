@@ -2,6 +2,7 @@
 #!/bin/bash
 # purpose: automatically upload plugins from Github.com
 #          under FNNDSC with the tag "chris-app" to chrisstore.co
+# dependencies: jq httpie
 # usage: STORE_USER=chris:chris1234 ./autostore.sh  # (not the real password ofc)
 
 org='FNNDSC'
