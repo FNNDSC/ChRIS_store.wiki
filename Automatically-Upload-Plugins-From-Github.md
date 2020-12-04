@@ -25,7 +25,7 @@ for ghrepo in $repos; do
   # FNNDSC/pl-simpledsapp -> fnndsc/pl-simpledsapp
   dock_image=${ghrepo,,}
 
-  docker pull -q $dock_image > /dev/null
+  docker pull -q $dock_image > /dev/null 2>&1
   printf .
   script=$(docker inspect --format '{{ (index .Config.Cmd 0)}}' $dock_image)
   printf .
