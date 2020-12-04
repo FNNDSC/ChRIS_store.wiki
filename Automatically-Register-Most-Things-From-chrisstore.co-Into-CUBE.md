@@ -17,7 +17,7 @@ set +e
 
 for plugin_name in $plugin_names; do
   for computeresource in $computeresources; do
-    docker-compose exec chris python plugins/services/manager.py register \
+    docker-compose exec -T chris python plugins/services/manager.py register \
       --pluginname $plugin_name $computeresource
   done
 done
