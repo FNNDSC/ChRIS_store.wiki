@@ -29,8 +29,11 @@ for ghrepo in $repos; do
   printf .
   script=$(docker inspect --format '{{ (index .Config.Cmd 0)}}' $dock_image)
   printf .
-  docker run --rm $dock_image $script --json > $descriptor_file
+  docker run --rm $dock_image $script --json > $descriptor_file 2> /dev/null
   printf .
+
+  # optionally, remove the images
+  docker rmi $dock_image > /dev/null 2>&1 &
 
   res=$(
     https --check-status -p b -a "$STORE_USER" -f POST      \
