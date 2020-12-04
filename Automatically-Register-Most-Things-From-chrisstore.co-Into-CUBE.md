@@ -1,5 +1,5 @@
 ```bash
-#!/bin/bash -ex
+#!/bin/bash -e
 
 CHRIS_USER="${CHRIS_USER:-chris:chris1234}"
 
@@ -17,8 +17,10 @@ set +e
 
 for plugin_name in $plugin_names; do
   for computeresource in $computeresources; do
+    set -x
     docker-compose exec -T chris python plugins/services/manager.py register \
       --pluginname $plugin_name $computeresource
+    { set +x; } 2> /dev/null
   done
 done
 ```
