@@ -52,7 +52,7 @@ for ghrepo in $repos; do
     printf "$(tput setaf 1)[%7s]\n" "failure"
   fi
 done
-
+tput sgr0
 rm $descriptor_file
 
 ```
