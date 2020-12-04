@@ -4,6 +4,7 @@
 #          under FNNDSC with the tag "chris-app" to chrisstore.co
 # dependencies: jq httpie
 # usage: STORE_USER=chris:chris1234 ./autostore.sh  # (not the real password ofc)
+# TODO: max 100 plugins, gotta use pagination after that
 
 org='FNNDSC'
 search="topic:chris-app org:$org"
@@ -13,7 +14,7 @@ chrisstore='chrisstore.co'
 ghapi='api.github.com/search/repositories'
 contenttype='application/vnd.github.v3+json'
 
-repos=$(https GET $ghapi "accept:$contenttype" q=="$search" | jq -r '.items[] | .full_name')
+repos=$(https GET $ghapi "accept:$contenttype" q=="$search" per_page==100 | jq -r '.items[] | .full_name')
 
 descriptor_file=$(mktemp --suffix .json)
 
@@ -25,7 +26,7 @@ for ghrepo in $repos; do
   # FNNDSC/pl-simpledsapp -> fnndsc/pl-simpledsapp
   dock_image=${ghrepo,,}
 
-  docker pull -q $dock_image > /dev/null 2>&1
+  docker pull -q $dock_image > /dev/null
   printf .
   script=$(docker inspect --format '{{ (index .Config.Cmd 0)}}' $dock_image)
   printf .
@@ -53,4 +54,5 @@ for ghrepo in $repos; do
 done
 
 rm $descriptor_file
+
 ```
