@@ -8,12 +8,12 @@ This page describes the configuration files required by the production deploymen
 * ``.chris_store_db.env``
 * ``.swift_service.env``
 
-Those files should be copied within a ``secrets`` folder created inside the source of the repo, like:
+Those files should be copied within a ``secrets`` folder created under the appropriate path inside the source of the repo, like:
 
 ```bash
 git clone https://github.com/FNNDSC/ChRIS_store
 cd ChRIS_store
-mkdir secrets
+mkdir swarm/prod_deployments/secrets
 ```
 
 ## Secret configuration file options
@@ -28,9 +28,7 @@ DJANGO_CORS_ORIGIN_ALLOW_ALL=true
 DJANGO_CORS_ORIGIN_WHITELIST=babymri.org
 DJANGO_SECURE_PROXY_SSL_HEADER=
 DJANGO_USE_X_FORWARDED_HOST=false
-DATABASE_HOST=chris_store_db
-DATABASE_PORT=3306
-SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
+DJANGO_DB_MIGRATE=on
 SWIFT_CONTAINER_NAME=store_users
 ```
 
