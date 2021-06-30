@@ -13,7 +13,7 @@ Those files should be copied within a ``secrets`` folder created under the appro
 ```bash
 git clone https://github.com/FNNDSC/ChRIS_store
 cd ChRIS_store
-mkdir swarm/prod_deployments/secrets
+mkdir swarm/prod/secrets
 ```
 
 ## Secret configuration file options
