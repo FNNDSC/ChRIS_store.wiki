@@ -35,10 +35,9 @@ SWIFT_CONTAINER_NAME=store_users
 ### ``.chris_store_db.env``
 
 ```bash
-MYSQL_ROOT_PASSWORD=password1
-MYSQL_DATABASE=chris_store
-MYSQL_USER=chris
-MYSQL_PASSWORD=password2
+POSTGRES_DB=chris_store
+POSTGRES_USER=chris
+POSTGRES_PASSWORD=password1
 ```
 
 ### ``.swift_service.env``
